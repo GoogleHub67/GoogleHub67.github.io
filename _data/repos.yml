@@ -1,3 +1,21 @@
+- name: "gui-vulnerability-audit"
+  desc: "A satirical Python prank script disguised as a security tool to teach safe terminal habits."
+  lang: "Python"
+  cat: "game"
+  url: "https://github.com/GoogleHub67/gui-vulnerability-audit"
+
+- name: "BitwardenDecrypt"
+  desc: "A Python tool that decrypts local, encrypted Bitwarden data.json files into readable JSON."
+  lang: "Python"
+  cat: "utils"
+  url: "https://github.com/GoogleHub67/BitwardenDecrypt"
+
+- name: "rasptooth"
+  desc: "A Raspberry Pi Python script for Bluetooth exploration, featuring a proximity-blinking hardware utility."
+  lang: "Python"
+  cat: "sys"
+  url: "https://github.com/GoogleHub67/rasptooth"
+
 - name: "brainrot-programming-lang"
   desc: "A high-performance framework transpiling custom logic structures into type-safe, optimized TypeScript execution contexts using a high-speed text mapping matrix."
   lang: "TypeScript"
@@ -106,8 +124,8 @@
   cat: "app"
   url: "https://github.com/GoogleHub67/ruby-text-editor"
 
-- name: "basic-arduino-scripts"
-  desc: "Firmware directory housing 26 micro-controller architectures, spanning raw digital I/O states up to bare-metal embedded register manipulations."
+- name: "arduino-scripts"
+  desc: "Firmware directory housing lots of micro-controller architectures, spanning raw digital I/O states up to bare-metal embedded register manipulations."
   lang: "C++"
   cat: "lang"
   url: "https://github.com/GoogleHub67/basic-arduino-scripts"
