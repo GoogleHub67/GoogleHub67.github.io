@@ -1,0 +1,53 @@
+name: AI Sync Portfolio Repos
+
+on:
+  schedule:
+    - cron: '0 1 * * *' # Runs daily at 01:00 UTC
+  workflow_dispatch:
+    inputs:
+      force_regenerate:
+        description: 'Regenerate all descriptions with Qwen'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync-portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install requests pyyaml
+
+      - name: Install Ollama and pull Qwen 2.5 3B
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve &
+          sleep 5
+          ollama pull qwen2.5:3b
+
+      - name: Enrich _data/repos.yml with Qwen
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.force_regenerate }}" == "true" ]; then
+            python .github/scripts/enrich_repos.py --force
+          else
+            python .github/scripts/enrich_repos.py
+          fi
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/repos.yml
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: AI sync _data/repos.yml" && git push)
