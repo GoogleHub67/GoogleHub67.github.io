@@ -39,7 +39,8 @@ def get_readme(repo_name):
 
 
 def ask_qwen(name, lang, short_desc, readme):
-    prompt = f"""Classify and describe this GitHub project in 2 concise, technical sentences matching a developer portfolio tone.
+    prompt = f"""Classify and describe this GitHub project in a single crisp, technical portfolio sentence.
+STRICT RULE: The "desc" field MUST be between 15 and 20 words long. Count your words carefully before responding.
 Allowed categories: {', '.join(CATS)}
 Repo: {name} | Language: {lang} | GitHub blurb: {short_desc}
 README excerpt:
@@ -47,22 +48,30 @@ README excerpt:
 
 Respond ONLY in valid JSON: {{"desc": "...", "cat": "..."}}"""
 
-    res = requests.post(
-        "http://localhost:11434/api/generate",
-        json={
-            "model": "qwen2.5:3b",
-            "prompt": prompt,
-            "format": "json",
-            "stream": False,
-        },
-        timeout=90,
-    )
-    res.raise_for_status()
-    data = json.loads(res.json()["response"])
-    cat = str(data.get("cat", "dflt")).strip().lower()
-    desc = str(data.get("desc", short_desc)).strip()
-    return (desc if desc else short_desc), (cat if cat in CATS else "dflt")
+    for attempt in range(2):
+        res = requests.post(
+            "http://localhost:11434/api/generate",
+            json={
+                "model": "qwen2.5:3b",
+                "prompt": prompt,
+                "format": "json",
+                "stream": False,
+            },
+            timeout=90,
+        )
+        res.raise_for_status()
+        data = json.loads(res.json()["response"])
+        cat = str(data.get("cat", "dflt")).strip().lower()
+        desc = str(data.get("desc", short_desc)).strip()
+        word_count = len(desc.split())
 
+        if 15 <= word_count <= 20:
+            return desc, (cat if cat in CATS else "dflt")
+
+        # Nudge Qwen on retry if word count missed the 15-20 range
+        prompt += f"\nPrevious draft had {word_count} words. Adjust it to be strictly 15 to 20 words."
+
+    return (desc if desc else short_desc), (cat if cat in CATS else "dflt")
 
 def main():
     existing_map = {}
