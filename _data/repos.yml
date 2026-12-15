@@ -1,3 +1,9 @@
+- name: "DDT"
+  desc: "An R-based documentation repository serving as the main guide for a developer utility project."
+  lang: "Markdown"
+  cat: "dflt"
+  url: "https://github.com/GoogleHub67/DDT"
+
 - name: "youtube-playlist-song-fetcher"
   desc: "A Python utility using yt-dlp to extract song credits from YouTube playlists into text files."
   lang: "Python"
@@ -9,12 +15,6 @@
   lang: "Jupyter Notebook"
   cat: "utils"
   url: "https://github.com/GoogleHub67/Magnus-Carlsen-Performance-Analysis-from-2001-to-2022-"
-
-- name: "DDT"
-  desc: "An R-based documentation repository serving as the main guide for a developer utility project."
-  lang: "Markdown"
-  cat: "dflt"
-  url: "https://github.com/GoogleHub67/DDT"
 
 - name: "rasptooth"
   desc: "A Raspberry Pi Python script for Bluetooth exploration, featuring a proximity-blinking hardware utility."
