@@ -1,3 +1,9 @@
+- name: "NoTorch"
+  desc: "Jupyter Notebook project implementing a fully connected neural network from scratch in NumPy without using PyTorch or TensorFlow."
+  lang: "Jupyter Notebook"
+  cat: "utils"
+  url: "https://github.com/GoogleHub67/NoTorch"
+
 - name: "DDT"
   desc: "An R-based documentation repository serving as the main guide for a developer utility project."
   lang: "Markdown"
