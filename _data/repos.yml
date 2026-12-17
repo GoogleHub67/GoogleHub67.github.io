@@ -1,3 +1,15 @@
+- name: "unix-shell-programming"
+  desc: "A comprehensive Unix shell programming curriculum covering basics to advanced features."
+  lang: "Shell"
+  cat: "utils"
+  url: "https://github.com/GoogleHub67/unix-shell-programming"
+
+- name: "CPY"
+  desc: "Minimalist browser client extension engineered to scan specific webpage elements and extract string values via line-by-line clip procedures."
+  lang: "HTML"
+  cat: "web"
+  url: "https://github.com/GoogleHub67/CPY"
+
 - name: "NoTorch"
   desc: "Jupyter Notebook project implementing a fully connected neural network from scratch in NumPy without using PyTorch or TensorFlow."
   lang: "Jupyter Notebook"
@@ -57,12 +69,6 @@
   lang: "Markdown"
   cat: "dflt"
   url: "https://github.com/GoogleHub67/all-tools-i-use"
-
-- name: "Basic_Unix_Programming"
-  desc: "MIT licensed storage foundation logs, shell scripting workflows, environment setups, and basic Unix OS engineering commands."
-  lang: "Shell"
-  cat: "sys"
-  url: "https://github.com/GoogleHub67/Basic_Unix_Programming"
 
 - name: "julia-pdf-reader"
   desc: "A lightweight Julia-based PDF reader built for high-performance text extraction, seamless metadata parsing, and efficient document workflows."
@@ -124,23 +130,11 @@
   cat: "game"
   url: "https://github.com/GoogleHub67/Choose_This_Day"
 
-- name: "chromium"
-  desc: "Forked workspace mirror targeting the core Chromium engine infrastructure. Local optimization node for compiling and tweaking browser distributions."
-  lang: "C++"
-  cat: "sys"
-  url: "https://github.com/GoogleHub67/chromium"
-
 - name: "ecommerce-analytics"
   desc: "End-to-end relational database design modeling complex e-commerce data matrices. Tracks inventory risk monitors and revenue patterns via deep SQL joins."
   lang: "SQL"
   cat: "db"
   url: "https://github.com/GoogleHub67/ecommerce-analytics"
-
-- name: "OpenGD-Remastered"
-  desc: "Performance-tuned codebase fork processing low-level gameplay visual overrides, structural bug patches, and interface optimizations."
-  lang: "C++"
-  cat: "game"
-  url: "https://github.com/GoogleHub67/OpenGD-Remastered"
 
 - name: "github-following-checker"
   desc: "TypeScript social graph analyzer auditing profile relationship records to track unfollows and highlight non-reciprocal developer accounts automatically."
@@ -189,12 +183,6 @@
   lang: "Ruby"
   cat: "ops"
   url: "https://github.com/GoogleHub67/demo"
-
-- name: "CPY"
-  desc: "Minimalist browser client extension engineered to scan specific webpage elements and extract string values via line-by-line clip procedures."
-  lang: "HTML"
-  cat: "web"
-  url: "https://github.com/GoogleHub67/CPY"
 
 - name: "sibling-terminal-trap"
   desc: "Interactive suite of terminal tools simulating system lockouts. Designed for educational network training or light shell scripting pranks."
