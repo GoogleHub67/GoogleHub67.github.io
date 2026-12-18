@@ -1,5 +1,5 @@
 - name: "unix-shell-programming"
-  desc: "A comprehensive Unix shell programming curriculum covering basics to advanced features."
+  desc: "Core Unix/Linux shell programming curriculum covering file ops, process mgmt, and utilities for beginners."
   lang: "Shell"
   cat: "utils"
   url: "https://github.com/GoogleHub67/unix-shell-programming"
