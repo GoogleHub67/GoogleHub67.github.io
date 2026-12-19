@@ -184,14 +184,12 @@ document.addEventListener('DOMContentLoaded', () => {
             if (response.ok) {
                 const file = await response.json();
                 if (file.content && file.encoding === 'base64') {
-                    const binary = atob(file.content.replace(/\\s/g, ''));
+                    const binary = atob(file.content.replace(/\s/g, ''));
                     const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
                     yaml = new TextDecoder('utf-8').decode(bytes);
                 }
             }
 
-            // The Contents API can be rate-limited or omit content. Fall back to
-            // the same official Linguist file served directly from GitHub.
             if (!yaml) {
                 const fallback = await fetch(rawUrl);
                 if (!fallback.ok) throw new Error('Could not load Linguist metadata (' + response.status + '/' + fallback.status + ')');
@@ -199,14 +197,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const colours = {};
-            const lines = yaml.split(/\\r?\\n/);
+            const lines = yaml.split(/\r?\n/);
             for (let i = 0; i < lines.length; i++) {
-                const languageMatch = lines[i].match(/^([^\\s#][^:]*):\\s*(?:#.*)?$/);
+                const languageMatch = lines[i].match(/^([^\s#][^:]*):\s*(?:#.*)?$/);
                 if (!languageMatch) continue;
 
                 const language = languageMatch[1].replace(/^['"]|['"]$/g, '').trim().toLowerCase();
-                for (let j = i + 1; j < lines.length && /^\\s/.test(lines[j]); j++) {
-                    const colourMatch = lines[j].match(/^\\s+color:\\s*['"]?(#[0-9a-fA-F]{3,8})['"]?\\s*(?:#.*)?$/);
+                for (let j = i + 1; j < lines.length && /^\s/.test(lines[j]); j++) {
+                    const colourMatch = lines[j].match(/^\s+color:\s*['"]?(#[0-9a-fA-F]{3,8})['"]?\s*(?:#.*)?$/);
                     if (colourMatch) {
                         colours[language] = colourMatch[1];
                         break;
@@ -232,7 +230,6 @@ document.addEventListener('DOMContentLoaded', () => {
             console.warn('Could not load GitHub Linguist language colours; using default badge styles.', error);
         }
     }
-
     applyGitHubLanguageColours();
 
     const categories = [...new Set(cards.map(card => card.dataset.cat).filter(Boolean))].sort();
