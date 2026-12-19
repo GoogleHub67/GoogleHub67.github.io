@@ -58,24 +58,24 @@
       <div class="panel">
         <h2>01 // CUBE CONTROLS</h2>
         <div class="controls">
-          <button id="scramble">↻ Random scramble</button>
-          <button id="solve">⚡ Solve cube</button>
-          <button id="undo">↶ Undo</button>
-          <button id="reset">Reset</button>
+          <button id="scramble" onclick="cubeScramble()">↻ Random scramble</button>
+          <button id="solve" onclick="cubeSolve()">⚡ Solve cube</button>
+          <button id="undo" onclick="cubeUndo()">↶ Undo</button>
+          <button id="reset" onclick="cubeReset()">Reset</button>
         </div>
         <p class="small-label">FACE TURNS</p>
         <div class="move-grid" id="move-grid">
-          <button data-move="U">U</button><button data-move="U'">U′</button><button data-move="U2">U2</button>
-          <button data-move="D">D</button><button data-move="D'">D′</button><button data-move="D2">D2</button>
-          <button data-move="L">L</button><button data-move="L'">L′</button><button data-move="L2">L2</button>
-          <button data-move="R">R</button><button data-move="R'">R′</button><button data-move="R2">R2</button>
-          <button data-move="F">F</button><button data-move="F'">F′</button><button data-move="F2">F2</button>
-          <button data-move="B">B</button><button data-move="B'">B′</button><button data-move="B2">B2</button>
+          <button data-move="U" onclick="cubeTurn(this.dataset.move)">U</button><button data-move="U'" onclick="cubeTurn(this.dataset.move)">U′</button><button data-move="U2" onclick="cubeTurn(this.dataset.move)">U2</button>
+          <button data-move="D" onclick="cubeTurn(this.dataset.move)">D</button><button data-move="D'" onclick="cubeTurn(this.dataset.move)">D′</button><button data-move="D2" onclick="cubeTurn(this.dataset.move)">D2</button>
+          <button data-move="L" onclick="cubeTurn(this.dataset.move)">L</button><button data-move="L'" onclick="cubeTurn(this.dataset.move)">L′</button><button data-move="L2" onclick="cubeTurn(this.dataset.move)">L2</button>
+          <button data-move="R" onclick="cubeTurn(this.dataset.move)">R</button><button data-move="R'" onclick="cubeTurn(this.dataset.move)">R′</button><button data-move="R2" onclick="cubeTurn(this.dataset.move)">R2</button>
+          <button data-move="F" onclick="cubeTurn(this.dataset.move)">F</button><button data-move="F'" onclick="cubeTurn(this.dataset.move)">F′</button><button data-move="F2" onclick="cubeTurn(this.dataset.move)">F2</button>
+          <button data-move="B" onclick="cubeTurn(this.dataset.move)">B</button><button data-move="B'" onclick="cubeTurn(this.dataset.move)">B′</button><button data-move="B2" onclick="cubeTurn(this.dataset.move)">B2</button>
         </div>
         <p class="small-label">ENTER A MOVE SEQUENCE</p>
         <div class="field">
           <input id="alg-input" type="text" placeholder="R U R' U'">
-          <button id="apply">Apply moves</button>
+          <button id="apply" onclick="cubeApply()">Apply moves</button>
         </div>
         <p class="muted">Supports standard face turns, prime turns, and double turns. Applying moves adds them to the current state.</p>
         <div id="status" class="status" role="status" aria-live="polite">Loading cube engine…</div>
@@ -96,124 +96,103 @@
 </div>
 
 <script>
-  // No static imports here: a failed CDN module must not disable every control.
-  const player = document.querySelector("#cube");
-  const statusEl = document.querySelector("#status");
-  const sequenceEl = document.querySelector("#sequence");
-  const solutionEl = document.querySelector("#solution");
-  const scrambleButton = document.querySelector("#scramble");
-  const solveButton = document.querySelector("#solve");
-  const undoButton = document.querySelector("#undo");
-  const resetButton = document.querySelector("#reset");
-  const applyButton = document.querySelector("#apply");
-  const input = document.querySelector("#alg-input");
-
-  let currentAlg = "";
-  let history = [];
-  let busy = false;
-
-  function status(message) { statusEl.textContent = message; }
-  function setBusy(value) {
-    busy = value;
-    document.querySelectorAll("button").forEach(button => button.disabled = value);
-  }
-  function renderState() {
-    sequenceEl.textContent = currentAlg || "Solved";
-    player.experimentalSetupAlg = "";
-    player.experimentalSetupAnchor = "start";
-    player.alg = currentAlg;
-    player.jumpToEnd();
-    solutionEl.textContent = "No solution calculated yet.";
-  }
-  function appendAlg(notation) {
-    const clean = notation.trim();
-    if (!clean) return;
-    history.push(currentAlg);
-    currentAlg = (currentAlg + " " + clean).trim();
-    renderState();
-    status("Move sequence updated.");
-  }
-  function resetCube() {
-    history = [];
-    currentAlg = "";
-    renderState();
-    status("Cube reset to solved state.");
-  }
-
-  document.querySelector("#move-grid").addEventListener("click", event => {
-    const button = event.target.closest("button[data-move]");
-    if (!button || busy) return;
-    appendAlg(button.dataset.move);
-  });
-
-  applyButton.addEventListener("click", () => {
-    if (!input.value.trim() || busy) return;
-    appendAlg(input.value);
+  // Keep state and handlers deliberately small. Face-turn buttons also have
+  // inline fallbacks so a failure in optional solver code cannot disable them.
+  window.cubeHistory = [];
+  window.cubeTurn = function(move) {
+    const p = document.getElementById("cube");
+    const before = p.getAttribute("alg") || "";
+    window.cubeHistory.push(before);
+    const next = (before + " " + move).trim();
+    p.setAttribute("alg", next);
+    p.jumpToEnd();
+    document.getElementById("sequence").textContent = next;
+    document.getElementById("solution").textContent = "No solution calculated yet.";
+    document.getElementById("status").textContent = "Move applied: " + move;
+  };
+  window.cubeApply = function() {
+    const input = document.getElementById("alg-input");
+    const notation = input.value.trim();
+    if (!notation) return;
+    const p = document.getElementById("cube");
+    const before = p.getAttribute("alg") || "";
+    window.cubeHistory.push(before);
+    const next = (before + " " + notation).trim();
+    p.setAttribute("alg", next);
+    p.jumpToEnd();
+    document.getElementById("sequence").textContent = next;
+    document.getElementById("solution").textContent = "No solution calculated yet.";
+    document.getElementById("status").textContent = "Move sequence applied.";
     input.value = "";
-  });
-  input.addEventListener("keydown", event => {
-    if (event.key === "Enter") applyButton.click();
-  });
-
-  undoButton.addEventListener("click", () => {
-    if (busy || !history.length) return;
-    currentAlg = history.pop();
-    renderState();
-    status("Last action undone.");
-  });
-  resetButton.addEventListener("click", () => { if (!busy) resetCube(); });
-
-  scrambleButton.addEventListener("click", async () => {
-    if (busy) return;
-    setBusy(true);
-    status("Loading scramble generator…");
+  };
+  window.cubeUndo = function() {
+    const p = document.getElementById("cube");
+    if (!window.cubeHistory.length) return;
+    const previous = window.cubeHistory.pop();
+    if (previous) p.setAttribute("alg", previous); else p.removeAttribute("alg");
+    p.jumpToEnd();
+    document.getElementById("sequence").textContent = previous || "Solved";
+    document.getElementById("status").textContent = "Last action undone.";
+  };
+  window.cubeReset = function() {
+    const p = document.getElementById("cube");
+    p.removeAttribute("alg");
+    p.removeAttribute("experimental-setup-alg");
+    window.cubeHistory = [];
+    p.jumpToEnd();
+    document.getElementById("sequence").textContent = "Solved";
+    document.getElementById("solution").textContent = "No solution calculated yet.";
+    document.getElementById("status").textContent = "Cube reset to solved state.";
+  };
+  window.cubeScramble = async function() {
+    const s = document.getElementById("status");
+    s.textContent = "Generating scramble…";
     try {
       const mod = await import("https://cdn.cubing.net/v0/js/cubing/scramble");
-      const scramble = await mod.randomScrambleForEvent("333");
-      history = [];
-      currentAlg = scramble.toString();
-      renderState();
-      status("Fresh 3×3 scramble loaded.");
-    } catch (error) {
-      console.error(error);
-      status("Scramble generator failed to load. Face-turn controls should still work.");
-    } finally { setBusy(false); }
-  });
-
-  solveButton.addEventListener("click", async () => {
-    if (busy) return;
-    setBusy(true);
-    status("Loading solver…");
-    solutionEl.textContent = "Calculating…";
+      const alg = await mod.randomScrambleForEvent("333");
+      const p = document.getElementById("cube");
+      p.removeAttribute("experimental-setup-alg");
+      p.setAttribute("alg", alg.toString());
+      p.jumpToEnd();
+      window.cubeHistory = [];
+      document.getElementById("sequence").textContent = alg.toString();
+      document.getElementById("status").textContent = "Scramble loaded.";
+    } catch (e) {
+      console.error(e);
+      s.textContent = "Scramble module failed to load. Face turns should still work.";
+    }
+  };
+  window.cubeSolve = async function() {
+    const s = document.getElementById("status");
+    const p = document.getElementById("cube");
+    s.textContent = "Loading solver…";
     try {
-      const [puzzles, search, algModule] = await Promise.all([
+      const [puzzles, search, algMod] = await Promise.all([
         import("https://cdn.cubing.net/v0/js/cubing/puzzles"),
         import("https://cdn.cubing.net/v0/js/cubing/search"),
         import("https://cdn.cubing.net/v0/js/cubing/alg")
       ]);
+      const current = p.getAttribute("alg") || "";
       const kpuzzle = await puzzles.cube3x3x3.kpuzzle();
-      const pattern = kpuzzle.defaultPattern().applyAlg(new algModule.Alg(currentAlg));
+      const pattern = kpuzzle.defaultPattern().applyAlg(new algMod.Alg(current));
       const solution = await search.experimentalSolve3x3x3IgnoringCenters(pattern);
       const solutionText = solution.toString();
-      solutionEl.textContent = solutionText || "Already solved.";
-      player.experimentalSetupAlg = currentAlg;
-      player.experimentalSetupAnchor = "start";
-      player.alg = solutionText;
-      player.jumpToStart();
-      status("Solution found. Use the player's play and step controls.");
-    } catch (error) {
-      console.error(error);
-      solutionEl.textContent = "Could not solve this state.";
-      status("Solver failed to load or solve. Face-turn controls remain available.");
-    } finally { setBusy(false); }
+      document.getElementById("solution").textContent = solutionText || "Already solved.";
+      p.setAttribute("experimental-setup-alg", current);
+      p.setAttribute("experimental-setup-anchor", "start");
+      p.setAttribute("alg", solutionText);
+      p.jumpToStart();
+      s.textContent = "Solution ready. Press play on the cube timeline.";
+    } catch (e) {
+      console.error(e);
+      s.textContent = "Solver failed to load or solve. Face turns are independent.";
+    }
+  };
+  document.getElementById("alg-input").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") window.cubeApply();
   });
-
-  customElements.whenDefined("twisty-player").then(() => {
-    renderState();
-    status("Controls initialised. Click U or R to test a turn.");
-  }).catch(error => {
-    console.error(error);
-    status("The cube player failed to initialise.");
+  customElements.whenDefined("twisty-player").then(function() {
+    document.getElementById("status").textContent = "Ready. Click U or R to turn a face.";
   });
 </script>
 </body>
