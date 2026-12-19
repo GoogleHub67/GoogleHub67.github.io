@@ -103,7 +103,7 @@
                 <p style="font-size: 0.9rem; margin: 8px 0; min-height: 54px;">{{ repo.desc | escape }}</p>
                 <div style="margin-top: 12px;">
                     {% for language in repo.lang %}
-                    <span class="tag-pill" style="border-color: var(--terminal-green); color: var(--terminal-green);">{{ language | escape }}</span>
+                    <span class="tag-pill language-pill" data-language="{{ language | escape }}">{{ language | escape }}</span>
                     {% endfor %}
                     <span class="tag-pill" style="text-transform: uppercase;">{{ repo.cat | escape }}</span>
                 </div>
@@ -168,6 +168,53 @@ document.addEventListener('DOMContentLoaded', () => {
         infra: 'Infrastructure',
         app: 'Desktop Apps'
     };
+
+    // GitHub Linguist is the source of GitHub's language colour metadata.
+    // Fetch the official languages.yml through the GitHub REST Contents API.
+    async function applyGitHubLanguageColours() {
+        const apiUrl = 'https://api.github.com/repos/github-linguist/linguist/contents/lib/linguist/languages.yml?ref=master';
+
+        try {
+            const response = await fetch(apiUrl, {
+                headers: { Accept: 'application/vnd.github+json' }
+            });
+            if (!response.ok) throw new Error('GitHub API returned ' + response.status);
+
+            const file = await response.json();
+            const binary = atob(file.content.replace(/\\s/g, ''));
+            const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+            const yaml = new TextDecoder('utf-8').decode(bytes);
+            const colours = {};
+            let currentLanguage = null;
+
+            yaml.split(/\\r?\\n/).forEach(line => {
+                const languageMatch = line.match(/^([^\\s#][^:]*):\\s*(?:#.*)?$/);
+                if (languageMatch) {
+                    currentLanguage = languageMatch[1].replace(/^['"]|['"]$/g, '');
+                    return;
+                }
+
+                if (currentLanguage) {
+                    const colourMatch = line.match(/^  color:\\s*['"]?(#[0-9a-fA-F]{6})['"]?\\s*(?:#.*)?$/);
+                    if (colourMatch) colours[currentLanguage.toLowerCase()] = colourMatch[1];
+                }
+            });
+
+            document.querySelectorAll('.language-pill').forEach(badge => {
+                const language = (badge.dataset.language || '').toLowerCase();
+                const colour = colours[language];
+                if (!colour) return;
+                badge.style.borderColor = colour;
+                badge.style.color = colour;
+                badge.style.backgroundColor = colour + '18';
+                badge.title = badge.textContent.trim() + ' — GitHub Linguist colour';
+            });
+        } catch (error) {
+            console.warn('Could not load GitHub Linguist language colours; using the default badge style.', error);
+        }
+    }
+
+    applyGitHubLanguageColours();
 
     const categories = [...new Set(cards.map(card => card.dataset.cat).filter(Boolean))].sort();
     categories.forEach(category => {
