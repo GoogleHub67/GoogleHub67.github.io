@@ -96,10 +96,8 @@
 </div>
 
 <script type="module">
+  // Keep the basic controls independent from the optional scramble and solver packages.
   import { Alg } from "https://cdn.cubing.net/v0/js/cubing/alg";
-  import { cube3x3x3 } from "https://cdn.cubing.net/v0/js/cubing/puzzles";
-  import { randomScrambleForEvent } from "https://cdn.cubing.net/v0/js/cubing/scramble";
-  import { experimentalSolve3x3x3IgnoringCenters } from "https://cdn.cubing.net/v0/js/cubing/search";
 
   const player = document.querySelector("#cube");
   const statusEl = document.querySelector("#status");
@@ -112,7 +110,6 @@
   const applyButton = document.querySelector("#apply");
   const input = document.querySelector("#alg-input");
 
-  let kpuzzle;
   let currentAlg = new Alg("");
   let history = [];
   let busy = false;
@@ -123,13 +120,10 @@
     document.querySelectorAll("button").forEach(button => button.disabled = value);
   }
   function renderState() {
-    const notation = currentAlg.toString();
-    sequenceEl.textContent = notation || "Solved";
-    // Keep the cube's solved state as the base and play the current sequence.
-    // Jumping to the end makes each button/input change visible immediately.
-    player.experimentalSetupAlg = new Alg("");
+    sequenceEl.textContent = currentAlg.toString() || "Solved";
+    player.experimentalSetupAlg = "";
     player.experimentalSetupAnchor = "start";
-    player.alg = currentAlg;
+    player.alg = currentAlg.toString();
     player.jumpToEnd();
     solutionEl.textContent = "No solution calculated yet.";
   }
@@ -138,7 +132,7 @@
     history.push(currentAlg);
     currentAlg = currentAlg.concat(alg);
     renderState();
-    status("Move sequence updated. Cube state is ready.");
+    status("Move sequence updated.");
   }
   function resetCube() {
     history = [];
@@ -150,19 +144,22 @@
   document.querySelector("#move-grid").addEventListener("click", event => {
     const button = event.target.closest("button[data-move]");
     if (!button || busy) return;
-    try { appendAlg(new Alg(button.dataset.move)); }
-    catch (error) { status("That move could not be parsed."); }
+    try {
+      appendAlg(new Alg(button.dataset.move));
+    } catch (error) {
+      console.error(error);
+      status("That move could not be parsed.");
+    }
   });
 
   applyButton.addEventListener("click", () => {
-    const text = input.value.trim();
-    if (!text || busy) return;
+    const notation = input.value.trim();
+    if (!notation || busy) return;
     try {
-      const alg = new Alg(text);
-      appendAlg(alg);
+      appendAlg(new Alg(notation));
       input.value = "";
     } catch (error) {
-      status("Invalid notation. Try moves such as R U R' U'.");
+      status("Invalid notation. Try R U R' U'.");
     }
   });
   input.addEventListener("keydown", event => {
@@ -180,52 +177,54 @@
   scrambleButton.addEventListener("click", async () => {
     if (busy) return;
     setBusy(true);
-    status("Generating a random-state scramble…");
+    status("Loading scramble generator…");
     try {
+      const { randomScrambleForEvent } = await import("https://cdn.cubing.net/v0/js/cubing/scramble");
       const scramble = await randomScrambleForEvent("333");
       history = [];
-      currentAlg = scramble;
+      currentAlg = new Alg(scramble.toString());
       renderState();
-      status("Fresh 3×3 scramble loaded. Ready when you are.");
+      status("Fresh 3×3 scramble loaded.");
     } catch (error) {
+      console.error(error);
       status("Scramble generation failed. Check your connection and reload.");
-    } finally { setBusy(false); }
+    } finally {
+      setBusy(false);
+    }
   });
 
   solveButton.addEventListener("click", async () => {
     if (busy) return;
     setBusy(true);
-    status("Searching for a solution… this can take a moment.");
+    status("Loading solver…");
     solutionEl.textContent = "Calculating…";
     try {
+      const [{ cube3x3x3 }, { experimentalSolve3x3x3IgnoringCenters }] = await Promise.all([
+        import("https://cdn.cubing.net/v0/js/cubing/puzzles"),
+        import("https://cdn.cubing.net/v0/js/cubing/search")
+      ]);
+      const kpuzzle = await cube3x3x3.kpuzzle();
       const pattern = kpuzzle.defaultPattern().applyAlg(currentAlg);
       const solution = await experimentalSolve3x3x3IgnoringCenters(pattern);
       const solutionAlg = new Alg(solution.toString());
       solutionEl.textContent = solutionAlg.toString() || "Already solved.";
-      player.experimentalSetupAlg = currentAlg;
+      player.experimentalSetupAlg = currentAlg.toString();
       player.experimentalSetupAnchor = "start";
-      player.alg = solutionAlg;
+      player.alg = solutionAlg.toString();
       player.jumpToStart();
-      status("Solution found. Press play or step through the timeline to watch it solve.");
+      status("Solution found. Use the player's play and step controls.");
     } catch (error) {
       console.error(error);
       solutionEl.textContent = "Could not solve this state.";
-      status("Solver failed. Check the move sequence and try again.");
-    } finally { setBusy(false); }
+      status("Solver failed to load or solve. Check the browser console for details.");
+    } finally {
+      setBusy(false);
+    }
   });
 
-  try {
-    kpuzzle = await cube3x3x3.kpuzzle();
-    await customElements.whenDefined("twisty-player");
-    player.experimentalSetupAlg = new Alg("");
-    player.alg = currentAlg;
-    player.jumpToEnd();
-    status("Cube engine ready. Generate a scramble or start turning.");
-  } catch (error) {
-    console.error(error);
-    status("Could not load the cube engine. Check your connection and reload.");
-    setBusy(true);
-  }
+  await customElements.whenDefined("twisty-player");
+  renderState();
+  status("Cube controls ready. Try the U or R button.");
 </script>
 </body>
 </html>
