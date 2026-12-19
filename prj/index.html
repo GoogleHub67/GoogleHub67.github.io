@@ -239,7 +239,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const searchableText = card.dataset.searchBlob || '';
             const searchMatches = terms.every(term => searchableText.includes(term));
             const visible = categoryMatches && searchMatches;
-            card.hidden = !visible;
+            // Set display directly so global/theme CSS cannot override the hidden state.
+            card.style.display = visible ? 'block' : 'none';
             if (visible) visibleCount++;
         });
 
