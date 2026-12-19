@@ -125,9 +125,12 @@
   function renderState() {
     const notation = currentAlg.toString();
     sequenceEl.textContent = notation || "Solved";
-    player.experimentalSetupAlg = currentAlg;
-    player.alg = new Alg("");
+    // Keep the cube's solved state as the base and play the current sequence.
+    // Jumping to the end makes each button/input change visible immediately.
+    player.experimentalSetupAlg = new Alg("");
     player.experimentalSetupAnchor = "start";
+    player.alg = currentAlg;
+    player.jumpToEnd();
     solutionEl.textContent = "No solution calculated yet.";
   }
   function appendAlg(alg) {
@@ -202,7 +205,8 @@
       player.experimentalSetupAlg = currentAlg;
       player.experimentalSetupAnchor = "start";
       player.alg = solutionAlg;
-      status("Solution found. Use the player timeline controls to watch it solve.");
+      player.jumpToStart();
+      status("Solution found. Press play or step through the timeline to watch it solve.");
     } catch (error) {
       console.error(error);
       solutionEl.textContent = "Could not solve this state.";
@@ -213,8 +217,9 @@
   try {
     kpuzzle = await cube3x3x3.kpuzzle();
     await customElements.whenDefined("twisty-player");
-    player.experimentalSetupAlg = currentAlg;
-    player.alg = new Alg("");
+    player.experimentalSetupAlg = new Alg("");
+    player.alg = currentAlg;
+    player.jumpToEnd();
     status("Cube engine ready. Generate a scramble or start turning.");
   } catch (error) {
     console.error(error);
