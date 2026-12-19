@@ -171,47 +171,65 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // GitHub Linguist is the source of GitHub's language colour metadata.
-    // Fetch the official languages.yml through the GitHub REST Contents API.
     async function applyGitHubLanguageColours() {
         const apiUrl = 'https://api.github.com/repos/github-linguist/linguist/contents/lib/linguist/languages.yml?ref=master';
+        const rawUrl = 'https://raw.githubusercontent.com/github-linguist/linguist/master/lib/linguist/languages.yml';
 
         try {
+            let yaml;
             const response = await fetch(apiUrl, {
                 headers: { Accept: 'application/vnd.github+json' }
             });
-            if (!response.ok) throw new Error('GitHub API returned ' + response.status);
 
-            const file = await response.json();
-            const binary = atob(file.content.replace(/\s/g, ''));
-            const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
-            const yaml = new TextDecoder('utf-8').decode(bytes);
+            if (response.ok) {
+                const file = await response.json();
+                if (file.content && file.encoding === 'base64') {
+                    const binary = atob(file.content.replace(/\\s/g, ''));
+                    const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+                    yaml = new TextDecoder('utf-8').decode(bytes);
+                }
+            }
+
+            // The Contents API can be rate-limited or omit content. Fall back to
+            // the same official Linguist file served directly from GitHub.
+            if (!yaml) {
+                const fallback = await fetch(rawUrl);
+                if (!fallback.ok) throw new Error('Could not load Linguist metadata (' + response.status + '/' + fallback.status + ')');
+                yaml = await fallback.text();
+            }
+
             const colours = {};
-            let currentLanguage = null;
+            const lines = yaml.split(/\\r?\\n/);
+            for (let i = 0; i < lines.length; i++) {
+                const languageMatch = lines[i].match(/^([^\\s#][^:]*):\\s*(?:#.*)?$/);
+                if (!languageMatch) continue;
 
-            yaml.split(/\r?\n/).forEach(line => {
-                const languageMatch = line.match(/^([^\s#][^:]*):\s*(?:#.*)?$/);
-                if (languageMatch) {
-                    currentLanguage = languageMatch[1].replace(/^['"]|['"]$/g, '');
-                    return;
+                const language = languageMatch[1].replace(/^['"]|['"]$/g, '').trim().toLowerCase();
+                for (let j = i + 1; j < lines.length && /^\\s/.test(lines[j]); j++) {
+                    const colourMatch = lines[j].match(/^\\s+color:\\s*['"]?(#[0-9a-fA-F]{3,8})['"]?\\s*(?:#.*)?$/);
+                    if (colourMatch) {
+                        colours[language] = colourMatch[1];
+                        break;
+                    }
                 }
+            }
 
-                if (currentLanguage) {
-                    const colourMatch = line.match(/^  color:\s*['"]?(#[0-9a-fA-F]{6})['"]?\s*(?:#.*)?$/);
-                    if (colourMatch) colours[currentLanguage.toLowerCase()] = colourMatch[1];
-                }
-            });
-
+            let matched = 0;
             document.querySelectorAll('.language-pill').forEach(badge => {
-                const language = (badge.dataset.language || '').toLowerCase();
+                const language = (badge.dataset.language || '').trim().toLowerCase();
                 const colour = colours[language];
                 if (!colour) return;
-                badge.style.borderColor = colour;
-                badge.style.color = colour;
-                badge.style.backgroundColor = colour + '18';
+
+                badge.style.setProperty('border-color', colour, 'important');
+                badge.style.setProperty('color', colour, 'important');
+                badge.style.setProperty('background-color', colour + '22', 'important');
                 badge.title = badge.textContent.trim() + ' — GitHub Linguist colour';
+                matched++;
             });
+
+            console.info('GitHub Linguist colours applied to ' + matched + ' language badges.');
         } catch (error) {
-            console.warn('Could not load GitHub Linguist language colours; using the default badge style.', error);
+            console.warn('Could not load GitHub Linguist language colours; using default badge styles.', error);
         }
     }
 
