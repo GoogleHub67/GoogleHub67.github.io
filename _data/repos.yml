@@ -28,11 +28,11 @@
   cat: "utils"
   url: "https://github.com/GoogleHub67/youtube-playlist-song-fetcher"
 
-- name: "Magnus-Carlsen-Performance-Analysis-from-2001-to-2022-"
+- name: "Magnus-Carlsen-Performance-Analysis-from-2001-to-2022"
   desc: "A Python project analyzing Magnus Carlsen's 2001–2022 chess performance, ratings, and openings with detailed visualizations."
   lang: ["Jupyter Notebook"]
   cat: "utils"
-  url: "https://github.com/GoogleHub67/Magnus-Carlsen-Performance-Analysis-from-2001-to-2022-"
+  url: "https://github.com/GoogleHub67/Magnus-Carlsen-Performance-Analysis-from-2001-to-2022"
 
 - name: "rasptooth"
   desc: "A Raspberry Pi Python script for Bluetooth exploration, featuring a proximity-blinking hardware utility."
