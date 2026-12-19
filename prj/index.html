@@ -181,21 +181,21 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!response.ok) throw new Error('GitHub API returned ' + response.status);
 
             const file = await response.json();
-            const binary = atob(file.content.replace(/\\s/g, ''));
+            const binary = atob(file.content.replace(/\s/g, ''));
             const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
             const yaml = new TextDecoder('utf-8').decode(bytes);
             const colours = {};
             let currentLanguage = null;
 
-            yaml.split(/\\r?\\n/).forEach(line => {
-                const languageMatch = line.match(/^([^\\s#][^:]*):\\s*(?:#.*)?$/);
+            yaml.split(/\r?\n/).forEach(line => {
+                const languageMatch = line.match(/^([^\s#][^:]*):\s*(?:#.*)?$/);
                 if (languageMatch) {
                     currentLanguage = languageMatch[1].replace(/^['"]|['"]$/g, '');
                     return;
                 }
 
                 if (currentLanguage) {
-                    const colourMatch = line.match(/^  color:\\s*['"]?(#[0-9a-fA-F]{6})['"]?\\s*(?:#.*)?$/);
+                    const colourMatch = line.match(/^  color:\s*['"]?(#[0-9a-fA-F]{6})['"]?\s*(?:#.*)?$/);
                     if (colourMatch) colours[currentLanguage.toLowerCase()] = colourMatch[1];
                 }
             });
