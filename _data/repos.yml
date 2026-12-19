@@ -1,126 +1,126 @@
 - name: "unix-shell-programming"
   desc: "Core Unix/Linux shell programming curriculum covering file ops, process mgmt, and utilities for beginners."
-  lang: "Shell"
+  lang: ["Shell"]
   cat: "utils"
   url: "https://github.com/GoogleHub67/unix-shell-programming"
 
 - name: "CPY"
   desc: "Minimalist browser client extension engineered to scan specific webpage elements and extract string values via line-by-line clip procedures."
-  lang: "HTML"
+  lang: ["HTML"]
   cat: "web"
   url: "https://github.com/GoogleHub67/CPY"
 
 - name: "NoTorch"
   desc: "Jupyter Notebook project implementing a fully connected neural network from scratch in NumPy without using PyTorch or TensorFlow."
-  lang: "Jupyter Notebook"
+  lang: ["Jupyter Notebook"]
   cat: "utils"
   url: "https://github.com/GoogleHub67/NoTorch"
 
 - name: "DDT"
   desc: "An R-based documentation repository serving as the main guide for a developer utility project."
-  lang: "Markdown"
+  lang: ["Markdown"]
   cat: "dflt"
   url: "https://github.com/GoogleHub67/DDT"
 
 - name: "youtube-playlist-song-fetcher"
   desc: "A Python utility using yt-dlp to extract song credits from YouTube playlists into text files."
-  lang: "Python"
+  lang: ["Python"]
   cat: "utils"
   url: "https://github.com/GoogleHub67/youtube-playlist-song-fetcher"
 
 - name: "Magnus-Carlsen-Performance-Analysis-from-2001-to-2022-"
   desc: "A Python project analyzing Magnus Carlsen's 2001–2022 chess performance, ratings, and openings with detailed visualizations."
-  lang: "Jupyter Notebook"
+  lang: ["Jupyter Notebook"]
   cat: "utils"
   url: "https://github.com/GoogleHub67/Magnus-Carlsen-Performance-Analysis-from-2001-to-2022-"
 
 - name: "rasptooth"
   desc: "A Raspberry Pi Python script for Bluetooth exploration, featuring a proximity-blinking hardware utility."
-  lang: "Python"
+  lang: ["Python"]
   cat: "sys"
   url: "https://github.com/GoogleHub67/rasptooth"
 
 - name: "BitwardenDecrypt"
   desc: "A Python tool that decrypts local, encrypted Bitwarden data.json files into readable JSON."
-  lang: "Python"
+  lang: ["Python"]
   cat: "utils"
   url: "https://github.com/GoogleHub67/BitwardenDecrypt"
 
 - name: "GoogleHub67"
   desc: "Central profile markdown landing hub and configuration tracker for Aarav, detailing active tasks like Raspberry Pi embedded hardware layouts."
-  lang: "JSON"
+  lang: ["JSON"]
   cat: "dflt"
   url: "https://github.com/GoogleHub67/GoogleHub67"
 
 - name: "gui-vulnerability-audit"
   desc: "A satirical Python prank script disguised as a security tool to teach safe terminal habits."
-  lang: "Python"
+  lang: ["Python"]
   cat: "game"
   url: "https://github.com/GoogleHub67/gui-vulnerability-audit"
 
 - name: "gitlab-sync"
   desc: "Lightweight pipeline automation configuration utilizing YAML structures to maintain bi-directional synchronization arrays across GitHub and GitLab instances."
-  lang: "YAML"
+  lang: ["YAML"]
   cat: "ops"
   url: "https://github.com/GoogleHub67/gitlab-sync"
 
 - name: "all-tools-i-use"
   desc: "A production roadmap markdown logging framework cataloging chosen local tools, shell extensions, and custom development software configurations."
-  lang: "Markdown"
+  lang: ["Markdown"]
   cat: "dflt"
   url: "https://github.com/GoogleHub67/all-tools-i-use"
 
 - name: "julia-pdf-reader"
   desc: "A lightweight Julia-based PDF reader built for high-performance text extraction, seamless metadata parsing, and efficient document workflows."
-  lang: "Julia"
+  lang: ["Julia"]
   cat: "utils"
   url: "https://github.com/GoogleHub67/julia-pdf-reader"
 
 - name: "brainrot-programming-lang"
   desc: "A high-performance framework transpiling custom logic structures into type-safe, optimized TypeScript execution contexts using a high-speed text mapping matrix."
-  lang: "TypeScript"
+  lang: ["TypeScript"]
   cat: "game"
   url: "https://github.com/GoogleHub67/brainrot-programming-lang"
 
 - name: "GoogleHub67.github.io"
   desc: "Source code repository for Aarav Patel's personal developer portfolio site. Hosted via GitHub Pages, it acts as a central hub displaying his live software engine portfolios."
-  lang: "HTML"
+  lang: ["HTML"]
   cat: "dflt"
   url: "https://github.com/GoogleHub67/GoogleHub67.github.io"
 
 - name: "meme-programming-language"
   desc: "A Scala 3 compilation engine executing unique script files (.cap) written entirely with internet meme and brainrot terms."
-  lang: "Scala"
+  lang: ["Scala"]
   cat: "game"
   url: "https://github.com/GoogleHub67/meme-programming-language"
 
 - name: "NASA-terminal-dashboard"
   desc: "Terminal console tracker streaming active telemetry arrays. Maps International Space Station paths and processes real-time Near-Earth Asteroid radar data."
-  lang: "Python"
+  lang: ["Python"]
   cat: "infra"
   url: "https://github.com/GoogleHub67/NASA-terminal-dashboard"
 
 - name: "Lichess-MakeChessBetter"
   desc: "Adaptive Lichess chess bot that dynamically matches its strength to your live skill level using real-time centipawn loss calculations instead of static profile ratings."
-  lang: "Python"
+  lang: ["Python"]
   cat: "chess"
   url: "https://github.com/GoogleHub67/Lichess-MakeChessBetter"
 
 - name: "Basic_Python"
   desc: "Foundational programming library containing basic scripts, conditional control matrices, logic loops, and academic laboratory assignments."
-  lang: "Python"
+  lang: ["Python"]
   cat: "lang"
   url: "https://github.com/GoogleHub67/Basic_Python"
 
 - name: "manim"
   desc: "Community-maintained math visualization fork used to programmatically render animations and abstract algebraic shapes onto coordinate video feeds."
-  lang: "Python"
+  lang: ["Python"]
   cat: "infra"
   url: "https://github.com/GoogleHub67/manim"
 
 - name: "arduino-scripts"
   desc: "Firmware directory housing lots of micro-controller architectures, spanning raw digital I/O states up to bare-metal embedded register manipulations."
-  lang: "C++"
+  lang: ["C++"]
   cat: "lang"
   url: "https://github.com/GoogleHub67/arduino-scripts"
 
@@ -132,55 +132,55 @@
 
 - name: "ecommerce-analytics"
   desc: "End-to-end relational database design modeling complex e-commerce data matrices. Tracks inventory risk monitors and revenue patterns via deep SQL joins."
-  lang: "SQL"
+  lang: ["SQL"]
   cat: "db"
   url: "https://github.com/GoogleHub67/ecommerce-analytics"
 
 - name: "github-following-checker"
   desc: "TypeScript social graph analyzer auditing profile relationship records to track unfollows and highlight non-reciprocal developer accounts automatically."
-  lang: "TypeScript"
+  lang: ["TypeScript"]
   cat: "utils"
   url: "https://github.com/GoogleHub67/github-following-checker"
 
 - name: "Fetch-YT-Data"
   desc: "Python media toolkit designed to tap YouTube channel endpoints and hand streaming media tokens directly off to local VLC network pathways."
-  lang: "Python"
+  lang: ["Python"]
   cat: "ops"
   url: "https://github.com/GoogleHub67/Fetch-YT-Data"
 
 - name: "scala-graphing-calculator"
   desc: "Mathematical evaluation tool featuring an abstract syntax tree compiler built in Scala 3 to map equations on 2D display frames without external engines."
-  lang: "Scala"
+  lang: ["Scala"]
   cat: "app"
   url: "https://github.com/GoogleHub67/scala-graphing-calculator"
 
 - name: "rust-calc"
   desc: "High-performance web calculator structured to replicate the Google mathematical solver layout, compiled natively to browser nodes via WebAssembly targets."
-  lang: "Rust"
+  lang: ["Rust"]
   cat: "utils"
   url: "https://github.com/GoogleHub67/rust-calc"
 
 - name: "chess-network-graph"
   desc: "Network tree tracker scraping user matchmaking histories via the Chess.com API. Maps complex player connection arrays through DFS traversals."
-  lang: "Python"
+  lang: ["Python"]
   cat: "chess"
   url: "https://github.com/GoogleHub67/chess-network-graph"
 
 - name: "ruby-text-editor"
   desc: "Cross-platform development workspace constructed with native Tk canvas tools. Supports multi-tab file operations and direct buffer compilation."
-  lang: "Ruby"
+  lang: ["Ruby"]
   cat: "app"
   url: "https://github.com/GoogleHub67/ruby-text-editor"
 
 - name: "local-ssd-file-mapper"
   desc: "Fast client-side web application layout built using the native File System Access API to catalog local drive partitions and directories straight from the browser."
-  lang: "HTML"
+  lang: ["HTML"]
   cat: "utils"
   url: "https://github.com/GoogleHub67/local-ssd-file-mapper"
 
 - name: "demo"
   desc: "Forked sandbox layout tracking automated package versioning and parsing dependencies updates safely using Dependabot triggers."
-  lang: "Ruby"
+  lang: ["Ruby"]
   cat: "ops"
   url: "https://github.com/GoogleHub67/demo"
 
@@ -192,37 +192,42 @@
 
 - name: "Chess-Violence-Heatmap"
   desc: "Data analyzer parsing multi-game PGN history batches to isolate squares holding the highest frequency of piece trades and attack threats."
-  lang: "Python"
+  lang: ["Python"]
   cat: "chess"
   url: "https://github.com/GoogleHub67/Chess-Violence-Heatmap"
 
 - name: "Strong-Password-maker"
   desc: "Forked secure logic project executing custom string mutations to render clean, cryptographic arrays for credential enforcement."
-  lang: "C"
+  lang: ["C"]
   cat: "ops"
   url: "https://github.com/GoogleHub67/Strong-Password-maker"
 
 - name: "r-progression-framework"
   desc: "Structured workspace roadmap tracing statistical data mutations from core R syntax up through tidyverse package pipelines."
-  lang: "R"
+  lang: ["R"]
   cat: "lang"
   url: "https://github.com/GoogleHub67/r-progression-framework"
 
 - name: "java-snake-game"
   desc: "Pure Java structural implementation of the retro arcade app, deploying custom rendering buffers completely from scratch via Swing and AWT nodes."
-  lang: "Java"
+  lang: ["Java"]
   cat: "game"
   url: "https://github.com/GoogleHub67/java-snake-game"
 
 - name: "chess-matrix-explorer"
   desc: "Interactive JavaScript exploration tool computing legal piece transitions, checking piece blockages, and compiling dynamic path promotions on an ASCII grid."
-  lang: "JavaScript"
+  lang: ["JavaScript"]
   cat: "chess"
   url: "https://github.com/GoogleHub67/chess-matrix-explorer"
 
 - name: "DrawffyFish"
   desc: "Specialized defense chess bot layout configured using python-chess to systematically prioritize positional drawing nodes and strict material trade architectures."
-  lang: "Python"
+  lang: ["Python"]
   cat: "chess"
   url: "https://github.com/GoogleHub67/DrawffyFish"
 
+- name: "sysinfo-dashboard"
+  desc: "Cross-platform Windows and Linux system information dashboard built with Python. Displays operating system, processor, memory, and storage details in the terminal, with JSON export and a standalone Windows executable."
+  lang: ["Python"]
+  cat: "sys"
+  url: "https://github.com/GoogleHub67/sysinfo-dashboard"
