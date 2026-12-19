@@ -5,316 +5,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Subsystem // Engineering Blueprints & Repos</title>
+    <title>Projects // Repository Index</title>
     <link rel="stylesheet" href="../styles.css">
     <style>
-        .terminal-search-wrapper {
-            margin-bottom: 25px;
-            max-width: 600px;
-        }
+        .terminal-search-wrapper { margin-bottom: 25px; max-width: 600px; }
         .search-row {
-            display: flex;
-            align-items: center;
-            background: #000;
-            border: 1px solid var(--dark-green);
-            padding: 8px 12px;
+            display: flex; align-items: center; background: #000;
+            border: 1px solid var(--dark-green); padding: 8px 12px;
             font-family: var(--font-stack);
         }
-        .search-prompt {
-            color: var(--terminal-green);
-            margin-right: 10px;
-            font-weight: bold;
-            user-select: none;
-        }
+        .search-prompt { color: var(--terminal-green); margin-right: 10px; font-weight: bold; user-select: none; }
         .cli-input {
-            background: transparent;
-            border: none;
-            color: var(--text-white);
-            font-family: var(--font-stack);
-            font-size: 1rem;
-            width: 100%;
-            outline: none;
+            background: transparent; border: none; color: var(--text-white);
+            font-family: var(--font-stack); font-size: 1rem; width: 100%; outline: none;
         }
-        .cli-input::placeholder {
-            color: #333;
-        }
-        .filter-controls {
-            margin-bottom: 20px;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+        .cli-input::placeholder { color: #666; }
+        .filter-controls { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
         .filter-btn {
-            background: #000;
-            color: var(--dim-green);
-            border: 1px solid var(--dark-green);
-            padding: 6px 12px;
-            cursor: pointer;
-            font-family: var(--font-stack);
-            font-size: 0.85rem;
-            text-transform: uppercase;
+            background: #000; color: var(--dim-green); border: 1px solid var(--dark-green);
+            padding: 6px 12px; cursor: pointer; font-family: var(--font-stack);
+            font-size: 0.85rem; text-transform: uppercase;
         }
         .filter-btn.active-filter {
-            border-color: var(--terminal-green);
-            color: var(--terminal-green);
-            background: var(--dark-green);
+            border-color: var(--terminal-green); color: var(--terminal-green); background: var(--dark-green);
         }
         .repo-matrix-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 20px;
-            margin-bottom: 50px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+            gap: 20px; margin-bottom: 50px;
         }
-        .archive-card {
-            display: block;
-        }
+        .archive-card { display: block; min-width: 0; overflow-wrap: anywhere; }
         .tag-pill {
-            font-size: 0.7rem;
-            padding: 2px 6px;
-            background: #111;
-            border: 1px solid var(--dark-green);
-            color: var(--text-white);
-            margin-right: 5px;
+            display: inline-block; font-size: 0.7rem; padding: 2px 6px;
+            background: #111; border: 1px solid var(--dark-green);
+            color: var(--text-white); margin: 3px 5px 3px 0;
         }
-        /* Merged Glossary Section Styling Sheets */
-        .glossary-node {
-            border-top: 1px dashed var(--dark-green);
-            padding-top: 40px;
-            margin-top: 50px;
-        }
+        .glossary-node { border-top: 1px dashed var(--dark-green); padding-top: 40px; margin-top: 50px; }
         .terminal-block {
-            background: #000;
-            border: 1px solid var(--dark-green);
-            padding: 15px 20px;
-            margin-bottom: 15px;
-            font-family: var(--font-stack);
+            background: #000; border: 1px solid var(--dark-green);
+            padding: 15px 20px; margin-bottom: 15px; font-family: var(--font-stack);
         }
         .token-title {
-            color: var(--terminal-green);
-            font-size: 1.1rem;
-            font-weight: bold;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            color: var(--terminal-green); font-size: 1.1rem; font-weight: bold;
+            text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
         }
         .token-badge {
-            background: var(--dark-green);
-            color: var(--terminal-green);
-            border: 1px solid var(--terminal-green);
-            font-size: 0.7rem;
-            padding: 1px 6px;
-            border-radius: 2px;
+            background: var(--dark-green); color: var(--terminal-green);
+            border: 1px solid var(--terminal-green); font-size: 0.7rem;
+            padding: 1px 6px; border-radius: 2px;
         }
-        .spec-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 15px;
-            font-family: var(--font-stack);
-            font-size: 0.9rem;
-        }
-        .spec-table th, .spec-table td {
-            border: 1px solid var(--dark-green);
-            padding: 10px;
-            text-align: left;
-        }
-        .spec-table th {
-            background: #0a0a0a;
-            color: var(--terminal-green);
-            text-transform: uppercase;
-            font-size: 0.8rem;
-        }
-        .meta-highlight {
-            color: var(--text-white);
-            font-weight: bold;
+        .spec-table { width: 100%; border-collapse: collapse; margin-top: 15px; font-family: var(--font-stack); font-size: 0.9rem; }
+        .spec-table th, .spec-table td { border: 1px solid var(--dark-green); padding: 10px; text-align: left; }
+        .spec-table th { background: #0a0a0a; color: var(--terminal-green); text-transform: uppercase; font-size: 0.8rem; }
+        .meta-highlight { color: var(--text-white); font-weight: bold; }
+        .empty-state { display: none; padding: 20px; border: 1px dashed var(--dark-green); color: var(--dim-green); }
+        @media (max-width: 520px) {
+            .search-row { align-items: flex-start; }
+            .search-prompt { white-space: nowrap; font-size: 0.85rem; }
+            .spec-table { font-size: 0.78rem; }
+            .spec-table th, .spec-table td { padding: 7px; }
         }
     </style>
 </head>
 <body>
 <div class="mainframe-container">
     <header class="system-header">
-        <p>[CORE NODE] > PRJ > INDEX.HTML</p>
+        <p>[CORE NODE] &gt; PRJ &gt; INDEX.HTML</p>
         <p><a href="../index.html">&lt;&lt; RETURN TO CENTRAL MAINFRAME</a></p>
     </header>
 
     <section class="directory-node">
-        <div class="node-title">🛠️ CENTRAL PRODUCTION CODES & REPOSITORY INDEX</div>
-        <p style="margin-bottom: 20px;">Indexing public software nodes compiled across core development modules. Total tracked arrays: <span class="text-white"><b>{{ site.data.repos.size }} Production Repositories Active</b></span>.</p>
+        <div class="node-title">🛠️ PROJECTS &amp; REPOSITORY INDEX</div>
+        <p style="margin-bottom: 20px;">
+            A searchable index of public software repositories. Tracked repositories:
+            <span class="text-white"><b>{{ site.data.repos.size }}</b></span>.
+        </p>
 
-        <!-- LIVE TERMINAL FUZZY SEARCH INTERFACE ENGINE -->
         <div class="terminal-search-wrapper">
-            <div class="search-row">
+            <label class="search-row" for="cli-search-query">
                 <span class="search-prompt">GoogleHub67:~\$ grep -i</span>
-                <input type="text" id="cli-search-query" class="cli-input" placeholder="type script query strings to scan descriptors..." autocomplete="off" spellcheck="false">
-            </div>
+                <input type="search" id="cli-search-query" class="cli-input"
+                       placeholder="Search names, descriptions, or languages..." autocomplete="off" spellcheck="false">
+            </label>
         </div>
 
-        <!-- DYNAMIC FILTER CONTROLS CONTAINER -->
-        <div class="filter-controls" id="dynamic-filter-bar">
-            <!-- Buttons are automatically built by JavaScript on initialization -->
+        <div class="filter-controls" id="dynamic-filter-bar" aria-label="Filter repositories by category">
+            <button class="filter-btn active-filter" type="button" data-target="all" aria-pressed="true">All projects</button>
         </div>
 
-        <!-- REPOSITORY CARDS GRID MATRIX -->
-        <div class="repo-matrix-grid">
+        <div class="repo-matrix-grid" id="repo-grid">
             {% for repo in site.data.repos %}
             {% assign lower_name = repo.name | downcase %}
             {% assign lower_desc = repo.desc | downcase %}
-            <div class="archive-card" 
-                 data-cat="{{ repo.cat | downcase | strip }}"
-                 data-search-blob="{{ lower_name }} {{ lower_desc }} {{ repo.lang | join: ' ' | downcase }}">
-                <h3><a href="{{ repo.url }}" target="_blank">{{ repo.name }}</a></h3>
-                <p style="font-size: 0.9rem; margin: 8px 0; min-height: 54px;">{{ repo.desc }}</p>
+            <article class="archive-card"
+                     data-cat="{{ repo.cat | downcase | strip | escape }}"
+                     data-search-blob="{{ lower_name | escape }} {{ lower_desc | escape }} {{ repo.lang | join: ' ' | downcase | escape }}">
+                <h3><a href="{{ repo.url | escape }}" target="_blank" rel="noopener noreferrer">{{ repo.name | escape }}</a></h3>
+                <p style="font-size: 0.9rem; margin: 8px 0; min-height: 54px;">{{ repo.desc | escape }}</p>
                 <div style="margin-top: 12px;">
-                    <span class="tag-pill" style="border-color: var(--terminal-green); color: var(--terminal-green);">
-                        {{ repo.lang | join: ", " }}
-                    </span>
-                    <span class="tag-pill" style="text-transform: uppercase;">{{ repo.cat }}</span>
+                    {% for language in repo.lang %}
+                    <span class="tag-pill" style="border-color: var(--terminal-green); color: var(--terminal-green);">{{ language | escape }}</span>
+                    {% endfor %}
+                    <span class="tag-pill" style="text-transform: uppercase;">{{ repo.cat | escape }}</span>
                 </div>
-            </div>
+            </article>
             {% endfor %}
         </div>
+        <p class="empty-state" id="empty-state" role="status">No repositories match that search.</p>
     </section>
 
-    <!-- MERGED GLOSSARY AND ARCHITECTURAL TOKENS SEGMENT -->
     <section class="glossary-node">
-        <div class="node-title">📋 SYSTEM TOKENS METADATA GLOSSARY</div>
-        <p style="margin-bottom: 25px;">Documentation layout specifying data routing definitions, compilation boundaries, and core operational weights for categories used across your stack footprint.</p>
+        <div class="node-title">📋 CATEGORY GLOSSARY</div>
+        <p style="margin-bottom: 25px;">The category codes used by the repository index.</p>
 
-        <div class="terminal-block">
-            <div class="token-title".<spam class="token-badge">utils</span> Tools & Utilities</div>
-            <p>Reusable helper functions or tools that simplify common tasks across a software application.</p>
-        </div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">utils</span> Utilities</div><p>Reusable tools, libraries, scripts, and helper projects.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">dflt</span> Profiles &amp; Documentation</div><p>Profile repositories, documentation hubs, and project indexes.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">sys</span> Systems &amp; Hardware</div><p>Operating-system, hardware, device, and system-level projects.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">ops</span> Automation &amp; DevOps</div><p>Build pipelines, synchronization, and workflow automation.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">chess</span> Chess Projects</div><p>Chess bots, analysis tools, and board or game-data utilities.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">game</span> Games &amp; Experiments</div><p>Games, programming-language experiments, and playful projects.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">lang</span> Language Learning</div><p>Projects focused on programming languages and their fundamentals.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">web</span> Web Projects</div><p>Browser-based tools, extensions, and web applications.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">db</span> Databases</div><p>Database schemas, SQL queries, and data-modeling projects.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">infra</span> Infrastructure &amp; Visualization</div><p>Infrastructure-oriented projects, dashboards, and visualization tooling.</p></div>
+        <div class="terminal-block"><div class="token-title"><span class="token-badge">app</span> Desktop Applications</div><p>Standalone desktop applications and development tools.</p></div>
 
-        <div class="terminal-block">
-            <div class="token-title"><span class="token-badge">dflt</span> Core Profiles & Readme Hubs</div>
-            <p>Mainframe identity anchors, central landing directories, and automated markdown profile landing cards.</p>
-        </div>
-
-        <div class="terminal-block">
-            <div class="token-title"><span class="token-badge">sys</span> System Environment Mechanics</div>
-            <p>Low-level operating system configurations, text terminals, native file mappers, and custom-compiled large-scale browser engine mirrors.</p>
-        </div>
-
-        <div class="terminal-block">
-            <div class="token-title"><span class="token-badge">ops</span> Automation Engines & DevOps Pipelines</div>
-            <p>Autonomous script runners, platform background synchronization scripts, cross-platform source mirrors, and following-auditors.</p>
-        </div>
-
-        <div class="terminal-block">
-            <div class="token-title"><span class="token-badge">chess</span> Algorithmic Matchmaking Trees</div>
-            <p>High-volatility mathematical gameplay architectures, automated Lichess communication hooks, and square collision parsing networks.</p>
-        </div>
-
-        <div class="terminal-block">
-            <div class="token-title"><span class="token-badge">game</span> Core Simulators & Prank Shells</div>
-            <p>Interactive arcade renderers and high-alert terminal simulation payloads engineered strictly for local response validation and developer training.</p>
-        </div>
-
-        <div class="terminal-block">
-            <div class="token-title"><span class="token-badge">lang</span> Language Foundations & Sandboxes</div>
-            <p>Structured academic logic loops, microcontroller register configurations, and mathematical visualization scripting matrices.</p>
-        </div>
-
-        <div class="terminal-block">
-            <div class="token-title"><span class="token-badge">web</span> Client Application Presenters</div>
-            <p>High-throughput browser user extensions, client presentation views, and calculator engines compiled natively down to browser runtimes.</p>
-        </div>
-
-        <div class="terminal-block">
-            <div class="token-title"><span class="token-badge">db</span> Relational Schemas & CTE Queries</div>
-            <p>End-to-end relational database structures checking customer lifecycle trajectories and transaction risks via deep SQL joins.</p>
-        </div>
-
-        <!-- METRIC DATA TABLE OVERVIEW -->
         <table class="spec-table">
-            <thead>
-                <tr>
-                    <th>Token ID</th>
-                    <th>Visual Allocation Name</th>
-                    <th>Primary Stack Focus</th>
-                </tr>
-            </thead>
+            <thead><tr><th>Category</th><th>Focus</th><th>Example technologies</th></tr></thead>
             <tbody>
-                <tr><td><span class="meta-highlight">utils</span></td><td>Tools & Utilities</td><td>Julia, Python, Rust, C++</td></tr>
-                <tr><td><span class="meta-highlight">dflt</span></td><td>Profiles & Entry Pages</td><td>HTML, Markdown, JSON</td></tr>
-                <tr><td><span class="meta-highlight">sys</span></td><td>System Configurations</td><td>C++, Shell, Scala, Python</td></tr>
-                <tr><td><span class="meta-highlight">ops</span></td><td>Automation / DevOps</td><td>YAML, Ruby, Python, TypeScript, C</td></tr>
-                <tr><td><span class="meta-highlight">chess</span></td><td>Chess Logic Engines</td><td>Python, JavaScript</td></tr>
-                <tr><td><span class="meta-highlight">game</span></td><td>Simulators / Pranks</td><td>Java, C++, Batchfile, Shell</td></tr>
-                <tr><td><span class="meta-highlight">lang</span></td><td>Runtimes / Frameworks</td><td>Python, C++, R</td></tr>
-                <tr><td><span class="meta-highlight">web</span></td><td>Web Framework Modules</td><td>HTML, Rust, WebAssembly, JavaScript</td></tr>
-                <tr><td><span class="meta-highlight">db</span></td><td>Relational Databases</td><td>MySQL, PostgreSQL Structure</td></tr>
+                <tr><td><span class="meta-highlight">utils</span></td><td>Utilities</td><td>Python, Julia, Rust, Shell</td></tr>
+                <tr><td><span class="meta-highlight">dflt</span></td><td>Profiles &amp; docs</td><td>HTML, Markdown, JSON</td></tr>
+                <tr><td><span class="meta-highlight">sys</span></td><td>Systems &amp; hardware</td><td>Python, C++, Shell</td></tr>
+                <tr><td><span class="meta-highlight">ops</span></td><td>Automation</td><td>YAML, Python, TypeScript</td></tr>
+                <tr><td><span class="meta-highlight">chess</span></td><td>Chess tools</td><td>Python, JavaScript</td></tr>
+                <tr><td><span class="meta-highlight">game</span></td><td>Games &amp; experiments</td><td>Java, Scala, TypeScript</td></tr>
+                <tr><td><span class="meta-highlight">lang</span></td><td>Language projects</td><td>Python, C++, R</td></tr>
+                <tr><td><span class="meta-highlight">web</span></td><td>Web applications</td><td>HTML, JavaScript</td></tr>
+                <tr><td><span class="meta-highlight">db</span></td><td>Database projects</td><td>SQL, PostgreSQL</td></tr>
+                <tr><td><span class="meta-highlight">infra</span></td><td>Infrastructure &amp; visualization</td><td>Python, JavaScript</td></tr>
+                <tr><td><span class="meta-highlight">app</span></td><td>Desktop applications</td><td>Ruby, Scala</td></tr>
             </tbody>
         </table>
     </section>
 </div>
 
 <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        const filterBar = document.getElementById('dynamic-filter-bar');
-        const searchInput = document.getElementById('cli-search-query');
-        const cards = document.querySelectorAll('.archive-card');
-        
-        let currentActiveCategory = 'all';
+document.addEventListener('DOMContentLoaded', () => {
+    const filterBar = document.getElementById('dynamic-filter-bar');
+    const searchInput = document.getElementById('cli-search-query');
+    const cards = Array.from(document.querySelectorAll('.archive-card'));
+    const emptyState = document.getElementById('empty-state');
 
-        const labelTransform = {
-            "utils": "Utilities"
-            "dflt": "Profiles",
-            "sys": "Systems",
-            "ops": "Automation/Ops",
-            "db": "Databases",
-            "chess": "Chess Engines",
-            "game": "Games/Pranks",
-            "lang": "Language Labs",
-            "web": "Web Apps",
-            "infra": "Infrastructure",
-            "app": "Desktop Apps"
-        };
+    const labelTransform = {
+        utils: 'Utilities',
+        dflt: 'Profiles / Docs',
+        sys: 'Systems',
+        ops: 'Automation',
+        db: 'Databases',
+        chess: 'Chess',
+        game: 'Games / Experiments',
+        lang: 'Language Projects',
+        web: 'Web Apps',
+        infra: 'Infrastructure',
+        app: 'Desktop Apps'
+    };
 
-        const categories = new Set();
-        cards.forEach(card => {
-            const cat = card.getAttribute('data-cat');
-            if (cat) categories.add(cat);
-        });
-
-        let buttonsHTML = `<button class="filter-btn active-filter" data-target="all">All Assets</button>`;
-        categories.forEach(cat => {
-            const visualName = labelTransform[cat] || cat;
-            buttonsHTML += `<button class="filter-btn" data-target="${cat}">${visualName}</button>`;
-        });
-        filterBar.innerHTML = buttonsHTML;
-
-        function runSystemMatrixFilter() {
-            const searchTerms = searchInput.value.toLowerCase().trim().split(/\s+/);
-            
-            cards.forEach(card => {
-                const cardCat = card.getAttribute('data-cat');
-                const searchBlob = card.getAttribute('data-search-blob');
-                
-                const matchesCategory = (currentActiveCategory === 'all' || cardCat === currentActiveCategory);
-                const matchesSearch = searchTerms.every(term => searchBlob.includes(term));
-                
-                if (matchesCategory && matchesSearch) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        searchInput.addEventListener('input', runSystemMatrixFilter);
-
-        filterBar.addEventListener('click', (e) => {
-            if (!e.target.classList.contains('filter-btn')) return;
-
-            filterBar.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active-filter'));
-            e.target.classList.add('active-filter');
-
-            currentActiveCategory = e.target.getAttribute('data-target');
-            runSystemMatrixFilter();
-        });
+    const categories = [...new Set(cards.map(card => card.dataset.cat).filter(Boolean))].sort();
+    categories.forEach(category => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'filter-btn';
+        button.dataset.target = category;
+        button.textContent = labelTransform[category] || category;
+        button.setAttribute('aria-pressed', 'false');
+        filterBar.appendChild(button);
     });
+
+    let activeCategory = 'all';
+
+    function applyFilters() {
+        const terms = searchInput.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const categoryMatches = activeCategory === 'all' || card.dataset.cat === activeCategory;
+            const searchableText = card.dataset.searchBlob || '';
+            const searchMatches = terms.every(term => searchableText.includes(term));
+            const visible = categoryMatches && searchMatches;
+            card.hidden = !visible;
+            if (visible) visibleCount++;
+        });
+
+        emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
+    filterBar.addEventListener('click', event => {
+        const button = event.target.closest('button[data-target]');
+        if (!button || !filterBar.contains(button)) return;
+
+        activeCategory = button.dataset.target;
+        filterBar.querySelectorAll('.filter-btn').forEach(item => {
+            const active = item === button;
+            item.classList.toggle('active-filter', active);
+            item.setAttribute('aria-pressed', String(active));
+        });
+        applyFilters();
+    });
+});
 </script>
 </body>
 </html>
