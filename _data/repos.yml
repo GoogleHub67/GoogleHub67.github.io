@@ -1,3 +1,21 @@
+- name: "sysinfo-dashboard"
+  desc: "Cross-platform Windows and Linux system information dashboard built with Python. Displays operating system, processor, memory, and storage details in the terminal, with JSON export and a standalone Windows executable."
+  lang: ["Python"]
+  cat: "sys"
+  url: "https://github.com/GoogleHub67/sysinfo-dashboard"
+
+- name: "gui-vulnerability-audit"
+  desc: "A satirical Python prank script disguised as a security tool to teach safe terminal habits."
+  lang: ["Python"]
+  cat: "game"
+  url: "https://github.com/GoogleHub67/gui-vulnerability-audit"
+
+- name: "Magnus-Carlsen-Performance-Analysis-from-2001-to-2022"
+  desc: "A Python project analyzing Magnus Carlsen's 2001–2022 chess performance, ratings, and openings with detailed visualizations."
+  lang: ["Jupyter Notebook"]
+  cat: "utils"
+  url: "https://github.com/GoogleHub67/Magnus-Carlsen-Performance-Analysis-from-2001-to-2022"
+
 - name: "unix-shell-programming"
   desc: "Core Unix/Linux shell programming curriculum covering file ops, process mgmt, and utilities for beginners."
   lang: ["Shell"]
@@ -28,12 +46,6 @@
   cat: "utils"
   url: "https://github.com/GoogleHub67/youtube-playlist-song-fetcher"
 
-- name: "Magnus-Carlsen-Performance-Analysis-from-2001-to-2022"
-  desc: "A Python project analyzing Magnus Carlsen's 2001–2022 chess performance, ratings, and openings with detailed visualizations."
-  lang: ["Jupyter Notebook"]
-  cat: "utils"
-  url: "https://github.com/GoogleHub67/Magnus-Carlsen-Performance-Analysis-from-2001-to-2022"
-
 - name: "rasptooth"
   desc: "A Raspberry Pi Python script for Bluetooth exploration, featuring a proximity-blinking hardware utility."
   lang: ["Python"]
@@ -51,12 +63,6 @@
   lang: ["JSON"]
   cat: "dflt"
   url: "https://github.com/GoogleHub67/GoogleHub67"
-
-- name: "gui-vulnerability-audit"
-  desc: "A satirical Python prank script disguised as a security tool to teach safe terminal habits."
-  lang: ["Python"]
-  cat: "game"
-  url: "https://github.com/GoogleHub67/gui-vulnerability-audit"
 
 - name: "gitlab-sync"
   desc: "Lightweight pipeline automation configuration utilizing YAML structures to maintain bi-directional synchronization arrays across GitHub and GitLab instances."
@@ -226,8 +232,3 @@
   cat: "chess"
   url: "https://github.com/GoogleHub67/DrawffyFish"
 
-- name: "sysinfo-dashboard"
-  desc: "Cross-platform Windows and Linux system information dashboard built with Python. Displays operating system, processor, memory, and storage details in the terminal, with JSON export and a standalone Windows executable."
-  lang: ["Python"]
-  cat: "sys"
-  url: "https://github.com/GoogleHub67/sysinfo-dashboard"
