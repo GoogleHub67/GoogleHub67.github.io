@@ -1,3 +1,9 @@
+- name: "password-manager"
+  desc: "Local password manager using Rust with encrypted SQLite storage."
+  lang: "Rust"
+  cat: "utils"
+  url: "https://github.com/GoogleHub67/password-manager"
+
 - name: "sysinfo-dashboard"
   desc: "Cross-platform Windows and Linux system information dashboard built with Python. Displays operating system, processor, memory, and storage details in the terminal, with JSON export and a standalone Windows executable."
   lang: ["Python"]
