@@ -1,7 +1,7 @@
 - name: "password-manager"
-  desc: "Local password manager using Rust with encrypted SQLite storage."
+  desc: "Local password manager using Rust, Tauri, SQLite, and React. Secure with Argon2id and XChaCha20-Poly1305 encryption."
   lang: "Rust"
-  cat: "utils"
+  cat: "dflt"
   url: "https://github.com/GoogleHub67/password-manager"
 
 - name: "sysinfo-dashboard"
